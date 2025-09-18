@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Timeline Chart (Live Updating)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <style>
+      nav {
+        width: 100%;
+        height: 50px;
+        background-color: aqua;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      nav a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="Linechart.html">Line Chart</a>
+      <a href="Barchart.html">Bar Chart</a>
+      <a href="Stackedbar.html">Stacked Bar</a>
+      <a href="Areachart.html">Area Chart</a>
+      <a href="Timeline.html">Timeline</a>
+    </nav>
+
+    <h2 style="text-align: center; color: blue">Timeline (Live Updating)</h2>
+    <div style="width: 500px; height: 300px; margin: 20px auto">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+      const ctx = document.getElementById("myChart");
+
+      const data = {
+        datasets: [
+          {
+            label: "Blog",
+            data: [
+              { x: new Date("2025-09-10"), y: 1 },
+              { x: new Date("2025-09-11"), y: 1 },
+              { x: new Date("2025-09-12"), y: 1 },
+              { x: new Date("2025-09-13"), y: 1 },
+            ],
+            backgroundColor: "blue",
+          },
+          {
+            label: "Shop",
+            data: [
+              { x: new Date("2025-09-10"), y: 2 },
+              { x: new Date("2025-09-11"), y: 2 },
+              { x: new Date("2025-09-12"), y: 2 },
+              { x: new Date("2025-09-12"), y: 2 },
+            ],
+            backgroundColor: "green",
+          },
+        ],
+      };
+
+      const chart = new Chart(ctx, {
+        type: "scatter",
+        data: data,
+        options: {
+          responsive: true,
+          animation: false, // smoother updates
+          scales: {
+            x: {
+              type: "time",
+              time: { unit: "day" },
+              title: { display: true, text: "Date" },
+            },
+            y: {
+              ticks: {
+                callback: function (value) {
+                  return value === 1 ? "Blog" : value === 2 ? "Shop" : value;
+                },
+              },
+              title: { display: true, text: "Category" },
+              min: 0.5,
+              max: 2.5,
+            },
+          },
+        },
+      });
+
+      // Function to add new random points every 3s
+      function addData() {
+        const now = new Date();
+
+        // Add a Blog point
+        chart.data.datasets[0].data.push({ x: now, y: 1 });
+        // Add a Shop point
+        chart.data.datasets[1].data.push({ x: now, y: 2 });
+
+        chart.update("none");
+      }
+
+      setInterval(addData, 3000);
+    </script>
+  </body>
+</html>

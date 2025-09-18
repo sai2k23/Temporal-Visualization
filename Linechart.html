@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    nav {
+      width: 100%;
+      height: 50px;
+      background-color: aqua;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="Linechart.html">Line Chart</a>
+    <a href="Barchart.html">Bar Chart</a>
+    <a href="Stackedbar.html">Stacked Bar</a>
+    <a href="Areachart.html">Area Chart</a>
+    <a href="Timeline.html">Timeline</a>
+  </nav>
+
+  <h2 style="text-align:center; color:blue;">Line Chart</h2>
+   <div style="width:500px; height:300px; margin: 20px auto;">
+  <canvas id="myChart"></canvas>
+  </div>
+
+  <script>
+    const labels = ["2025-09-10", "2025-09-11", "2025-09-12"];
+    const data = {
+      labels: labels,
+      datasets: [
+        {
+          label: "Blog",
+          data: [120, 150, 200],
+          borderColor: "blue",
+          backgroundColor: "lightblue",
+          fill: false
+        },
+        {
+          label: "Shop",
+          data: [80, 100, 90],
+          borderColor: "green",
+          backgroundColor: "lightgreen",
+          fill: false
+        }
+      ]
+    };
+
+    new Chart(document.getElementById("myChart"), {
+      type: "line",
+      data: data,
+      options: { responsive: true }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bar Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      nav {
+        width: 100%;
+        height: 50px;
+        background-color: aqua;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      nav a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="Linechart.html">Line Chart</a>
+      <a href="Barchart.html">Bar Chart</a>
+      <a href="Stackedbar.html">Stacked Bar</a>
+      <a href="Areachart.html">Area Chart</a>
+      <a href="Timeline.html">Timeline</a>
+    </nav>
+
+    <h2 style="text-align: center; color: blue">Bar Chart</h2>
+    <div style="width: 500px; height: 300px; margin: 20px auto">
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+      // Load JSON data file
+    fetch("data.json")
+      .then(response => response.json())
+      .then(jsonData => {
+        // Create Chart.js instance
+        new Chart(document.getElementById("myChart"), {
+          type: "bar",
+          data: jsonData,
+          options: {
+            responsive: true,
+            plugins: {
+              title: {
+                display: true,
+                text: "Website Visits - JSON Driven Bar Chart"
+              }
+            }
+          }
+        });
+      })
+      .catch(error => console.error("Error loading JSON:", error));
+
+    </script>
+  </body>
+</html>
