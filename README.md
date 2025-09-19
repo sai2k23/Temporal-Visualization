@@ -1,131 +1,132 @@
-# 🌳 Hierarchical Visualization
+ # ⏳ Temporal Data Visualization
 
-This project demonstrates **Hierarchical Data Visualization** (tree structures like org charts) using **MongoDB, Express, and D3.js**.
+This project demonstrates **Temporal Data Visualization** (time-based charts) using **Chart.js**. It shows how to build multiple charts with data across time using different data sources.
 
 ---
 
 ## 📖 Overview
-Hierarchical visualization is used to represent **parent-child relationships** in data where information is **nested (tree-like structure)**.  
 
-Examples include:  
-- **Organization chart** (CEO → Managers → Employees)  
-- **Product categories** (Electronics → Mobiles → Accessories)  
-- **File system** (Folder → Subfolders → Files)  
+Temporal visualization shows how data changes across **time** (hours, days, months, years).  
 
-Common chart types for hierarchical visualization are:  
-- Tree diagrams  
-- Treemaps  
-- Sunbursts  
-- Icicle Charts  
-- Circle Packing  
+Examples include:
+
+- Website visits per day  
+- Sales trends over weeks  
+- Stock price movements  
+
+Common chart types for temporal visualization are:
+
+- Line Chart  
+- Bar Chart  
+- Stacked Bar Chart  
+- Area Chart  
+- Timeline (scatter)  
 
 ---
 
 ## 🚀 Features
-- MongoDB backend to store hierarchical data.  
-- Express.js server to serve both the API and frontend.  
-- D3.js frontend to render an interactive **Tree Diagram**.  
-- Example dataset: CEO → CTO, CFO, COO → Subordinates.  
+
+- Implemented **five chart types**:  
+  - **Line Chart** → Inline data array  
+  - **Bar Chart** → Data loaded from JSON file  
+  - **Stacked Bar Chart** → Data loaded from CSV using PapaParse  
+  - **Area Chart** → Data fetched from a mock API (json-server)  
+  - **Timeline (Scatter)** → Live updating events with time scale  
+- Built navigation bar to switch between visualizations  
+- Explored multiple **data loading techniques**: Inline, JSON, CSV, API fetch, and live updates  
 
 ---
 
 ## 📂 Project Structure
-- **server.js** → Express backend, MongoDB connection, API endpoint `/api/org`, and static file serving.  
-- **seed.js** → Script to insert sample hierarchical organization data into MongoDB.  
-- **public/tree.html** → Frontend visualization that fetches org data and renders with D3.js.  
-- **package.json** → Node.js dependencies and project metadata.  
+
+- **Linechart.html** → Inline dataset with Chart.js line chart  
+- **Barchart.html** → Loads data from `data.json`  
+- **Stackedbar.html** → Loads data from `data.csv` using PapaParse  
+- **Areachart.html** → Fetches from mock API served by `json-server`  
+- **Timeline.html** → Timeline scatter chart with live updating  
+- **data.json** → Sample JSON dataset  
+- **data.csv** → Sample CSV dataset  
+- **db.json** → Mock API data source for json-server  
 
 ---
 
 ## ⚙️ Setup and Installation
 
 ### 1. Clone Repository
+
 ```bash
-git clone https://github.com/sai2k23/Hierarchical-Visualization.git
-cd Hierarchical-Visualization
+git clone https://github.com/sai2k23/Temporal-Visualization.git
+cd Temporal-Visualization
+```
 
-### 2. Install Dependencies
-npm install
+### 2. Run Charts Locally
 
-3. Start MongoDB
+Simply open any HTML file (`Linechart.html`, `Barchart.html`, etc.) in your browser.
 
-Ensure MongoDB is running locally at:
+### 3. Run Mock API for Area Chart
 
-mongodb://localhost:27017
+Install `json-server` globally (only once):
 
+```bash
+npm install -g json-server
+```
 
-The default database name used is visualization.
+Start mock API server:
 
-4. Seed Database
+```bash
+json-server --watch db.json --port 3000
+```
 
-Run the seed script to populate the org chart data:
+The area chart will now fetch data from:
 
-node seed.js
-
-
-This will insert a sample CEO → CTO/CFO/COO hierarchy into MongoDB.
-
-5. Run Server
-
-Start the Express server:
-
-node server.js
-
-
-Server will run at:
-👉 http://localhost:3000/tree.html
-
-📊 Sample Data
-
-The following nested JSON is seeded into MongoDB:
-
-{
-  "name": "CEO",
-  "children": [
-    {
-      "name": "CTO",
-      "children": [
-        {
-          "name": "Dev Manager",
-          "children": [
-            { "name": "Developer 1" },
-            { "name": "Developer 2" }
-          ]
-        },
-        { "name": "QA Manager" }
-      ]
-    },
-    {
-      "name": "CFO",
-      "children": [
-        { "name": "Accountant 1" },
-        { "name": "Accountant 2" }
-      ]
-    },
-    {
-      "name": "COO",
-      "children": [
-        { "name": "Operations 1" }
-      ]
-    }
-  ]
-}
----
-### 📸 Output
-
-Org Chart rendered in browser using D3.js.
-
-Displays CEO at root with expandable/collapsible child nodes.
+```
+http://localhost:3000/visits
+```
 
 ---
+
+## 📊 Example Data
+
+### JSON (`data.json`)
+```json
+[
+  { "date": "2025-09-10", "category": "Blog", "visits": 120 },
+  { "date": "2025-09-10", "category": "Shop", "visits": 80 },
+  { "date": "2025-09-11", "category": "Blog", "visits": 150 },
+  { "date": "2025-09-11", "category": "Shop", "visits": 100 },
+  { "date": "2025-09-12", "category": "Blog", "visits": 200 },
+  { "date": "2025-09-12", "category": "Shop", "visits": 90 }
+]
+```
+
+### CSV (`data.csv`)
+```csv
+date,category,visits
+2025-09-10,Blog,120
+2025-09-10,Shop,80
+2025-09-11,Blog,150
+2025-09-11,Shop,100
+2025-09-12,Blog,200
+2025-09-12,Shop,90
+```
+
 ---
-### 📝 Learnings
 
-Connected MongoDB with Express using Mongoose.
+## 📸 Output
 
-Seeded hierarchical (nested) JSON into MongoDB.
+- **Line Chart** → Trend of website visits  
+- **Bar Chart** → Visits grouped by category  
+- **Stacked Bar Chart** → Cumulative totals across time  
+- **Area Chart** → Time-series area with API fetch  
+- **Timeline (Scatter)** → Events plotted on time axis with categories  
 
-Served data through API and visualized with D3.js.
+*(Insert screenshots here)*  
+
 ---
 
-Learned difference between temporal (time-based) vs hierarchical (nested) visualization.
+## 📝 Learnings
+
+- Chart.js usage for multiple temporal chart types.  
+- How to load data from **Inline arrays, JSON, CSV, API, and live updates**.  
+- Difference between visualizing **raw vs stacked** data.  
+- Chart.js plugins like `chartjs-adapter-date-fns` for time scales.  
